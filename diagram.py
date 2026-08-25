@@ -43,7 +43,7 @@ def get_font(size):
             continue
     return ImageFont.load_default()
 
-def build_diagram(vpc, subnet_list, server_list, lb_groups=None, output_path="output/diagram"):
+def build_diagram(vpc, subnet_list, server_list, lb_groups=None, output_path="/tmp/diagram"):
     lb_groups = lb_groups or []
     server_to_group = {}
     for gi, g in enumerate(lb_groups):

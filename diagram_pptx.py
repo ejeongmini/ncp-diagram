@@ -59,7 +59,7 @@ def add_down_arrow(slide, left, top, width, height):
         pass
     return arrow
 
-def build_pptx(vpc, subnet_list, server_list, lb_groups=None, output_path="output/diagram.pptx"):
+def build_pptx(vpc, subnet_list, server_list, lb_groups=None, output_path="/tmp/diagram.pptx"):
     lb_groups = lb_groups or []
     server_to_group = {}
     for gi, g in enumerate(lb_groups):
