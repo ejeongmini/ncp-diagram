@@ -1,4 +1,5 @@
 import streamlit as st
+import base64
 from ncp_api import get_vpc_list, get_subnet_list, get_server_list, get_targetgroup_list, get_target_list, get_loadbalancer_list
 from diagram import build_diagram
 from diagram_pptx import build_pptx
@@ -73,8 +74,15 @@ if st.session_state.get("loaded"):
 
     with st.spinner("구성도를 그리는 중..."):
         image_path = build_diagram(selected_vpc, vpc_subnets, vpc_servers, lb_groups)
-        st.image(image_path, use_container_width=True)
-        
+
+        with open(image_path, "rb") as f:
+            img_bytes = f.read()
+        img_b64 = base64.b64encode(img_bytes).decode()
+        st.markdown(
+            f'<img src="data:image/png;base64,{img_b64}" style="width:100%">',
+            unsafe_allow_html=True
+        )
+
         pptx_path = build_pptx(selected_vpc, vpc_subnets, vpc_servers, lb_groups)
 
     with open(pptx_path, "rb") as f:
